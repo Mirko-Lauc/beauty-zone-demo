@@ -10,8 +10,8 @@
   <link rel="icon" href="img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Parisienne&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Parisienne&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=2">
 </head>
 <body>
   <a class="skip" href="#turnos">Saltar a turnos</a>
@@ -46,6 +46,7 @@
             <a class="btn btn--ghost" href="#servicios">Ver servicios</a>
           </div>
           <p class="hero__note"><span class="dot"></span>Agenda de diciembre abierta</p>
+          <ul class="trust"><li><span data-ic="award"></span>+4 años de experiencia</li><li><span data-ic="heart"></span>Atención personalizada</li><li><span data-ic="chat"></span>Turnos por WhatsApp</li></ul>
         </div>
         <div class="hero__media">
           <div class="blob"><img src="img/hero.jpg" alt="Manos con uñas rosas sosteniendo esmaltes" width="667" height="1000"></div>
@@ -96,6 +97,8 @@
           <p>Elegí el servicio y te respondo por WhatsApp con los horarios disponibles.</p>
         </div>
 
+        <ol class="howto"><li><b>1</b>Elegí el servicio</li><li><b>2</b>Dejá tu nombre</li><li><b>3</b>Te respondo con horarios</li></ol>
+
         <div class="book">
           <form class="book__card" id="bookForm" novalidate>
             <span class="pill pill--in">Incluido</span>
@@ -122,7 +125,7 @@
             <div class="mini-cal" aria-hidden="true">
               <div class="mini-cal__days"><b>Lun 1</b><b class="on">Mar 2</b><b>Mié 3</b><b>Jue 4</b></div>
               <div class="mini-cal__slots"><i>9:00</i><i class="off">10:00</i><i class="on">11:00</i><i>15:00</i><i class="off">16:00</i><i>17:00</i></div>
-              <div class="mini-cal__ok">✓ Turno confirmado · te recordamos 24 h antes</div>
+              <div class="mini-cal__ok"><span data-ic="check"></span>Turno confirmado · te recordamos 24 h antes</div>
             </div>
             <a class="link-arrow" href="https://demo.agendameturnos.com" target="_blank" rel="noopener">Probar cómo reserva una clienta</a>
           </div>
@@ -139,7 +142,7 @@
           <div class="stampcard" aria-label="Ejemplo de tarjeta de sellos: 7 de 10">
             <div class="stampcard__head"><img src="img/logo-bz.png" alt="" width="40" height="40"><div><b>Beauty Zone</b><small>Sofía · 7 de 10 sellos</small></div></div>
             <div class="stamps" id="stamps"></div>
-            <p class="stampcard__prize">🎁 Al completar: <b>esmaltado semipermanente de regalo</b></p>
+            <p class="stampcard__prize"><span data-ic="gift"></span>Al completar: <b>esmaltado semipermanente de regalo</b></p>
           </div>
         </div>
       </div>
@@ -181,6 +184,7 @@
 
   <a class="wa-float js-wa" data-msg="Hola Jeni! Quería hacerte una consulta." aria-label="Escribime por WhatsApp"></a>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="js/main.js?v=1"></script>
+  <script src="js/main.js?v=2"></script>
+  <script src="js/pro.js?v=2"></script>
 </body>
 </html>

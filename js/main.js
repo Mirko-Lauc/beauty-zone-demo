@@ -58,7 +58,7 @@
 
   // Tarjeta de sellos de ejemplo
   var st = "";
-  for (var i = 0; i < 10; i++) st += '<span class="stamp' + (i < 7 ? " on" : "") + '">' + (i < 7 ? "♥" : i === 9 ? "🎁" : "") + "</span>";
+  for (var i = 0; i < 10; i++) st += '<span class="stamp' + (i < 7 ? " on" : "") + '">' + "" + "</span>";
   $("#stamps").innerHTML = st;
 
   // Links, íconos, menú
