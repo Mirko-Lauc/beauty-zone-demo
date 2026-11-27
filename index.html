@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beauty Zone · Estética y belleza en Cutral Có</title>
+  <meta name="description" content="Manicuría, pedicuría, pestañas y cejas, limpieza facial, depilación y podología en Cutral Có, Neuquén. Turnos por WhatsApp.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#B4506A">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Parisienne&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=1">
+</head>
+<body>
+  <a class="skip" href="#turnos">Saltar a turnos</a>
+
+  <header class="header" id="top">
+    <div class="wrap header__in">
+      <a class="brand" href="#top" aria-label="Beauty Zone, inicio">
+        <img src="img/logo-bz.png" alt="" width="48" height="48">
+        <span>Beauty Zone</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#jeni">Sobre mí</a>
+        <a href="#turnos">Turnos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a class="btn btn--primary btn--sm header__cta js-wa" data-msg="Hola Jeni! Quería pedir un turno.">Pedir turno</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. PORTADA -->
+    <section class="hero">
+      <div class="wrap hero__in">
+        <div class="hero__txt">
+          <p class="eyebrow">Estética &amp; belleza · Cutral Có</p>
+          <h1>Tu momento, tu cuidado, <em>tu mejor versión</em></h1>
+          <p class="lead">Uñas, pestañas, limpieza facial, depilación y podología, en un lugar pensado para que te relajes y salgas renovada.</p>
+          <div class="hero__cta">
+            <a class="btn btn--primary js-wa" data-msg="Hola Jeni! Quería pedir un turno.">Pedir turno por WhatsApp</a>
+            <a class="btn btn--ghost" href="#servicios">Ver servicios</a>
+          </div>
+          <p class="hero__note"><span class="dot"></span>Agenda de diciembre abierta</p>
+        </div>
+        <div class="hero__media">
+          <div class="blob"><img src="img/hero.jpg" alt="Manos con uñas rosas sosteniendo esmaltes" width="667" height="1000"></div>
+          <img class="hero__logo" src="img/logo-bz.png" alt="Logo de Beauty Zone" width="150" height="150">
+          <p class="hero__script">Hola, soy Jeni</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SERVICIOS -->
+    <section class="section" id="servicios">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Servicios</p>
+          <h2>Todo lo que necesitás, en un solo lugar</h2>
+        </div>
+        <div class="services" id="services"></div>
+      </div>
+    </section>
+
+    <!-- 3. SOBRE MÍ -->
+    <section class="section section--pink" id="jeni">
+      <div class="wrap about">
+        <div class="about__media">
+          <img src="img/jeni.jpg" alt="Manicura trabajando en el gabinete" loading="lazy" width="1000" height="666">
+          <img class="about__b" src="img/colores.jpg" alt="Muestrario de colores de esmaltes" loading="lazy" width="667" height="1000">
+        </div>
+        <div class="about__txt">
+          <p class="eyebrow">Sobre mí</p>
+          <h2>Hola, soy <span class="script">Jeni</span></h2>
+          <p>Soy especialista en estética integral. Hace más de 4 años que me dedico al mundo de la estética, con pasión y dedicación.</p>
+          <p>Mi objetivo es que en cada visita te sientas renovada, segura y hermosa. Por eso trabajo con turnos, sin apuro, y con productos de calidad.</p>
+          <ul class="checks">
+            <li>Atención personalizada</li>
+            <li>Un lugar cálido para relajarte</li>
+            <li>Turnos con agenda, sin esperas</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TURNOS -->
+    <section class="section" id="turnos">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Turnos</p>
+          <h2>Reservá tu turno</h2>
+          <p>Elegí el servicio y te respondo por WhatsApp con los horarios disponibles.</p>
+        </div>
+
+        <div class="book">
+          <form class="book__card" id="bookForm" novalidate>
+            <span class="pill pill--in">Incluido</span>
+            <h3>Pedí tu turno por WhatsApp</h3>
+            <div class="field">
+              <span>¿Qué te querés hacer?</span>
+              <div class="chips" id="chips"></div>
+            </div>
+            <div class="row2">
+              <label class="field"><span>Tu nombre</span><input id="bName" autocomplete="name" placeholder="Ej.: Sofía"></label>
+              <label class="field"><span>¿Qué día te queda mejor?</span>
+                <select id="bDay"><option>Cualquier día</option><option>Lunes</option><option>Martes</option><option>Miércoles</option><option>Jueves</option><option>Viernes</option><option>Sábado</option></select>
+              </label>
+            </div>
+            <p class="form-error" id="bError" role="alert" hidden></p>
+            <button class="btn btn--primary btn--block" type="submit">Enviar pedido por WhatsApp</button>
+          </form>
+
+          <!-- OPCIONAL: AGENDAME -->
+          <div class="addon addon--agenda">
+            <span class="pill">Se puede sumar · Agendame</span>
+            <h3>O reservá online, sin esperar respuesta</h3>
+            <p>Con <b>Agendame</b>, tus clientas eligen día y horario solas, a cualquier hora. Les llega un recordatorio por WhatsApp y podés cobrar seña por Mercado Pago.</p>
+            <div class="mini-cal" aria-hidden="true">
+              <div class="mini-cal__days"><b>Lun 1</b><b class="on">Mar 2</b><b>Mié 3</b><b>Jue 4</b></div>
+              <div class="mini-cal__slots"><i>9:00</i><i class="off">10:00</i><i class="on">11:00</i><i>15:00</i><i class="off">16:00</i><i>17:00</i></div>
+              <div class="mini-cal__ok">✓ Turno confirmado · te recordamos 24 h antes</div>
+            </div>
+            <a class="link-arrow" href="https://demo.agendameturnos.com" target="_blank" rel="noopener">Probar cómo reserva una clienta</a>
+          </div>
+        </div>
+
+        <!-- OPCIONAL: GETLOYALTYCORE -->
+        <div class="loyal">
+          <div class="loyal__txt">
+            <span class="pill pill--light">Se puede sumar · GetLoyaltyCore</span>
+            <h3>Tarjeta de sellos Beauty Zone</h3>
+            <p>Cada visita suma un sello en el celular. Al completar la tarjeta, tu clienta se lleva un premio. Y si deja de venir, le llega un mensaje para que vuelva.</p>
+            <a class="link-arrow link-arrow--light" href="https://getloyaltycore.com" target="_blank" rel="noopener">Ver cómo funciona</a>
+          </div>
+          <div class="stampcard" aria-label="Ejemplo de tarjeta de sellos: 7 de 10">
+            <div class="stampcard__head"><img src="img/logo-bz.png" alt="" width="40" height="40"><div><b>Beauty Zone</b><small>Sofía · 7 de 10 sellos</small></div></div>
+            <div class="stamps" id="stamps"></div>
+            <p class="stampcard__prize">🎁 Al completar: <b>esmaltado semipermanente de regalo</b></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CONTACTO -->
+    <section class="section section--pink" id="contacto">
+      <div class="wrap contact">
+        <div class="contact__txt">
+          <p class="eyebrow">Contacto</p>
+          <h2>Te espero en Beauty Zone</h2>
+          <ul class="info">
+            <li><span class="ico" data-i="pin"></span><div><b>Dónde estoy</b>Cutral Có, Neuquén</div></li>
+            <li><span class="ico" data-i="wa"></span><div><b>Turnos por WhatsApp</b>299 523-0165</div></li>
+            <li><span class="ico" data-i="ig"></span><div><b>Instagram</b><a href="https://www.instagram.com/bea_utyzone11/" target="_blank" rel="noopener">@bea_utyzone11</a></div></li>
+          </ul>
+          <div class="hero__cta">
+            <a class="btn btn--primary js-wa" data-msg="Hola Jeni! Quería hacerte una consulta.">Escribime</a>
+            <a class="btn btn--ghost" href="https://www.instagram.com/bea_utyzone11/" target="_blank" rel="noopener">Ver mis trabajos</a>
+          </div>
+        </div>
+        <div class="map">
+          <iframe title="Mapa de Cutral Có" loading="lazy" src="https://www.google.com/maps?q=Cutral+C%C3%B3,+Neuqu%C3%A9n&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__in">
+      <div class="footer__brand"><img src="img/logo-bz.png" alt="" width="56" height="56"><div><b>Beauty Zone</b><small>Estética &amp; belleza · Cutral Có</small></div></div>
+      <nav aria-label="Pie de página"><a href="#servicios">Servicios</a><a href="#jeni">Sobre mí</a><a href="#turnos">Turnos</a><a href="#contacto">Contacto</a></nav>
+    </div>
+    <div class="wrap footer__legal">
+      <span>Demo de diseño: fotos de ejemplo.</span>
+      <span>Hecho por <a href="https://mirkosistemas.com" target="_blank" rel="noopener">Mirko Sistemas</a></span>
+    </div>
+  </footer>
+
+  <a class="wa-float js-wa" data-msg="Hola Jeni! Quería hacerte una consulta." aria-label="Escribime por WhatsApp"></a>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/main.js?v=1"></script>
+</body>
+</html>
