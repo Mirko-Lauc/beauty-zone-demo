@@ -238,3 +238,9 @@ p{margin:0 0 1em}
   .hero__script{font-size:2.2rem;right:-4px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}.reveal{opacity:1;transform:none}}
+
+.hero__tags{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);font-weight:600;line-height:1.9;margin:1.1em 0 .4em;max-width:34em}
+.contact__txt>p{color:var(--ink-2);max-width:30em}
+.hero__tags span{white-space:nowrap}
+.hero__txt .eyebrow{align-items:flex-start;text-wrap:balance}
+.hero__txt .eyebrow::before{margin-top:.6em}

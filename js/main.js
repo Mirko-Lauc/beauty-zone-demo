@@ -10,17 +10,17 @@
   // Servicios y duraciones del cuestionario (2026-12-03). Los precios no van en la página: se ven al reservar.
   // destacado: true → va arriba, más grande (uñas y pies, lo que pidió Jenny).
   var SERVICIOS = [
-    { id: "Manos", ic: "hand", img: "unas.jpg", destacado: true, txt: "Uñas prolijas, con color que dura y manos suaves.",
+    { id: "Manos", ic: "hand", img: "unas.jpg", destacado: true, txt: "Diseños personalizados, terminaciones impecables y detalles que hacen la diferencia.",
       items: [["Semipermanente", "1 h"], ["Kapping", "1 h"], ["Nail art", "30 min"], ["Baño de parafina", ""], ["Retiro", "15 min"]] },
-    { id: "Pies", ic: "foot", img: "pedicuria.jpg", destacado: true, txt: "Pies cuidados y lindos para todo el verano.",
+    { id: "Pies", ic: "foot", img: "pedicuria.jpg", destacado: true, txt: "Un tratamiento pensado para renovar, suavizar y embellecer tus pies.",
       items: [["Spa de pies", "1 h 30"], ["Semipermanente en pies", "45 min"]] },
-    { id: "Pestañas y cejas", ic: "eye", img: "pestanas.jpg", txt: "Una mirada intensa todos los días, sin maquillaje.",
+    { id: "Pestañas y cejas", ic: "eye", img: "pestanas.jpg", txt: "Realzamos tu expresión con una mirada más definida, natural y delicada.",
       items: [["Lifting de pestañas", "1 h 30"], ["Laminado de cejas", "1 h 15"], ["Perfilado de cejas", "30 min"]] },
-    { id: "Rostro", ic: "face", img: "facial.jpg", txt: "Piel limpia, luminosa y renovada.",
+    { id: "Rostro", ic: "face", img: "facial.jpg", txt: "Tratamientos que ayudan a renovar tu piel, mejorar su apariencia y recuperar su luminosidad.",
       items: [["Limpieza facial profunda", "1 h 15"], ["Peeling de verano", ""]] },
-    { id: "Depilación", ic: "feather", img: "depilacion.jpg", txt: "Con cera o definitiva con láser, para que te olvides del vello.",
-      items: [["Definitiva con láser", "por zona"], ["Cera: piernas completas", "45 min"], ["Cera: media pierna", "30 min"], ["Cera: cavado", "30 min"], ["Cera: axilas", "15 min"], ["Cera: bozo o rostro", "30 min"]] },
-    { id: "Podología", ic: "shield", img: "pedicuria.jpg", txt: "Cuidado y salud de tus pies, con atención profesional.",
+    { id: "Depilación", ic: "feather", img: "depilacion.jpg", txt: "Tecnología láser para reducir progresivamente el vello y disfrutar de una piel más suave.",
+      items: [["Definitiva con láser", "por zona"], ["Cera: piernas completas", "45 min"], ["Cera: media pierna", "30 min"], ["Cera: cavado", "30 min"], ["Cera: axilas", "15 min"], ["Cera: rostro", "30 min"], ["Cera: bozo", ""]] },
+    { id: "Podología", ic: "shield", img: "pedicuria.jpg", txt: "Salud, prevención y cuidado especializado para el bienestar de tus pies.",
       items: [["Sesión de podología", "1 h"]] }
   ];
 
@@ -38,18 +38,22 @@
   // Mientras esté vacío, se muestra una tarjeta que invita a dejar la opinión por WhatsApp. Nunca inventar reseñas.
   var RESENAS = [];
 
-  // Preguntas frecuentes y cuidados. Jenny tiene que revisar los cuidados y lo de la seña.
+  // Preguntas frecuentes y cuidados: textos que escribió Jenny en el documento de revisión (2026-12-04).
   var FAQ = [
-    ["¿Cómo reservo un turno?", "Tocá \"Reservar turno\", elegí el servicio, el día y el horario, y pagá la seña con Mercado Pago. Listo: tu turno queda confirmado y te llega un recordatorio por WhatsApp."],
-    ["¿Dónde veo los precios?", "Cuando elegís el servicio para reservar, ves el precio de cada uno antes de confirmar."],
-    ["¿Por qué pido seña?", "Trabajo sola y con agenda, así que cada turno es un horario que guardo solo para vos. La seña asegura tu lugar."],
-    ["¿Qué pasa si no puedo ir?", "Desde el link de tu reserva podés cancelar o cambiar el turno. Avisame con tiempo así le doy el horario a otra clienta."],
-    ["¿Hacés depilación definitiva?", "Sí, con láser y por zona. Si es tu primera vez, escribime y vemos juntas qué te conviene."],
-    ["¿Atendés los sábados?", "No, atiendo de lunes a viernes de 10 a 12 y de 13:30 a 19."],
-    ["Cuidados después del semipermanente", "Evitá el agua muy caliente las primeras horas, usá guantes para limpiar y poné crema en manos y cutículas todos los días. No arranques el esmalte: si se levanta, escribime."],
-    ["Cuidados después del lifting de pestañas", "Las primeras 24 h no las mojes, no uses máscara ni vapor y no duermas boca abajo. Después, peinalas cada mañana con un cepillito."],
-    ["Cuidados después de la depilación con cera", "Durante 24 a 48 h evitá el sol, la pileta y las cremas con perfume. Exfoliá suave dos veces por semana para que no se encarne el vello."]
+    ["¿Cómo reservo un turno?", "Ingresá a nuestra agenda online, seleccioná el servicio que deseás, elegí el día y horario disponible y completá tu reserva. Una vez realizado el pago de la seña, tu turno quedará confirmado."],
+    ["¿Dónde veo los precios?", "Los valores de cada servicio están disponibles en nuestra agenda online. Podés consultarlos al seleccionar el tratamiento que deseás realizarte."],
+    ["¿Por qué pido seña?", "La seña permite garantizar tu reserva y asegurar el horario elegido. De esta manera, podemos organizar nuestra agenda y brindarte una atención personalizada. La seña es del 50% del servicio."],
+    ["¿Cómo pago el resto?", "El resto lo abonás el día del turno, en efectivo o por Mercado Pago."],
+    ["¿Qué pasa si no puedo ir?", "Si necesitás cancelar o reprogramar tu cita, te pedimos que nos avises con anticipación. Podrás solicitar un nuevo horario sujeto a disponibilidad y a las condiciones de reserva. Si avisás a tiempo, la seña te queda para el nuevo turno; si no venís, se pierde."],
+    ["¿Hacés depilación definitiva?", "¡Sí! Contamos con servicio de depilación definitiva con tecnología láser. Consultanos por las zonas disponibles y recibí asesoramiento para comenzar tu tratamiento."],
+    ["¿Atendés los sábados?", "Los sábados contamos con atención ocasional, según disponibilidad. Consultá previamente para coordinar y confirmar tu turno."],
+    ["Cuidados después del semipermanente", "Evitá utilizar las uñas como herramientas, no retires el producto por tu cuenta y mantené tus cutículas hidratadas. Si notás algún levantamiento, comunicate para recibir indicaciones."],
+    ["Cuidados después del lifting de pestañas", "Durante las primeras 24 horas, evitá mojar las pestañas, exponerte al vapor, frotarte los ojos o aplicar productos cosméticos. Respetá estos cuidados para preservar el resultado del tratamiento."],
+    ["Cuidados después del laminado de cejas", "Durante las primeras 24 horas, evitá mojar las cejas, aplicar maquillaje, utilizar productos oleosos o frotar la zona. Mantené los cuidados indicados para preservar el resultado."],
+    ["Cuidados después de la limpieza facial", "Durante las primeras 24-48 horas, evitá la exposición solar directa, exfoliantes y productos irritantes. Utilizá protector solar y mantené la piel hidratada."],
+    ["Cuidados después de la depilación con cera", "Durante las primeras 24 horas, evitá la exposición solar directa, el calor intenso, las piscinas y los productos irritantes. Mantené la zona limpia e hidratada para favorecer su recuperación."]
   ];
+
   /* ======================================== */
 
   var P = {
