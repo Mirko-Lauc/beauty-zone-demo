@@ -9,29 +9,30 @@
 
   // Servicios y duraciones del cuestionario (2026-12-03). Los precios no van en la página: se ven al reservar.
   // destacado: true → va arriba, más grande (uñas y pies, lo que pidió Jenny).
+  // Tercer dato de cada servicio (opcional): foto real de Jenny en img/trat/, se ve en grande al tocarla.
   var SERVICIOS = [
     { id: "Manos", ic: "hand", img: "unas.jpg", destacado: true, txt: "Diseños personalizados, terminaciones impecables y detalles que hacen la diferencia.",
-      items: [["Semipermanente", "1 h"], ["Kapping", "1 h"], ["Nail art", "30 min"], ["Baño de parafina", ""], ["Retiro", "15 min"]] },
-    { id: "Pies", ic: "foot", img: "pedicuria.jpg", destacado: true, txt: "Un tratamiento pensado para renovar, suavizar y embellecer tus pies.",
-      items: [["Spa de pies", "1 h 30"], ["Semipermanente en pies", "45 min"]] },
+      items: [["Semipermanente", "1 h", "semipermanente-manos.jpg"], ["Kapping", "1 h"], ["Nail art", "30 min"], ["Baño de parafina", "", "parafina.jpg"], ["Retiro", "15 min"]] },
+    { id: "Pies", ic: "foot", img: "pedicuria-bz.jpg", destacado: true, txt: "Un tratamiento pensado para renovar, suavizar y embellecer tus pies.",
+      items: [["Spa de pies", "1 h 30"], ["Semipermanente en pies", "45 min", "semipermanente-pies.jpg"]] },
     { id: "Pestañas y cejas", ic: "eye", img: "pestanas.jpg", txt: "Realzamos tu expresión con una mirada más definida, natural y delicada.",
-      items: [["Lifting de pestañas", "1 h 30"], ["Laminado de cejas", "1 h 15"], ["Perfilado de cejas", "30 min"]] },
+      items: [["Lifting de pestañas", "1 h 30", "lifting.jpg"], ["Laminado de cejas", "1 h 15", "laminado.jpg"], ["Perfilado de cejas", "30 min", "perfilado.jpg"]] },
     { id: "Rostro", ic: "face", img: "facial.jpg", txt: "Tratamientos que ayudan a renovar tu piel, mejorar su apariencia y recuperar su luminosidad.",
-      items: [["Limpieza facial profunda", "1 h 15"], ["Peeling de verano", ""]] },
+      items: [["Limpieza facial profunda", "1 h 15", "limpieza-facial.jpg"], ["Peeling de verano", ""]] },
     { id: "Depilación", ic: "feather", img: "depilacion.jpg", txt: "Tecnología láser para reducir progresivamente el vello y disfrutar de una piel más suave.",
       items: [["Definitiva con láser", "por zona"], ["Cera: piernas completas", "45 min"], ["Cera: media pierna", "30 min"], ["Cera: cavado", "30 min"], ["Cera: axilas", "15 min"], ["Cera: rostro", "30 min"], ["Cera: bozo", ""]] },
     { id: "Podología", ic: "shield", img: "pedicuria.jpg", txt: "Salud, prevención y cuidado especializado para el bienestar de tus pies.",
-      items: [["Sesión de podología", "1 h"]] }
+      items: [["Sesión de podología", "1 h", "podologia.jpg"]] }
   ];
 
-  // OJO: fotos de muestra. Cambiarlas por las fotos de trabajos que mande Jenny antes de publicar en su dominio.
+  // Fotos reales de trabajos de Jenny (2026-12-04).
   var GALERIA = [
-    ["unas.jpg", "Uñas semipermanentes en tono rosa"],
-    ["pestanas.jpg", "Lifting de pestañas"],
-    ["colores.jpg", "Esmaltes de colores"],
-    ["pedicuria.jpg", "Spa de pies"],
-    ["facial.jpg", "Limpieza facial"],
-    ["hero.jpg", "Manos con esmaltado rosa"]
+    ["g-soft-gel.jpg", "Uñas soft gel con diseños de nail art"],
+    ["g-dipping.jpg", "Uñas en dipping blanco con borde plateado"],
+    ["g-pies.jpg", "Semipermanente en pies con diseño animal print"],
+    ["g-lifting.jpg", "Laminado de cejas y lifting de pestañas"],
+    ["g-laminado.jpg", "Laminado de cejas"],
+    ["g-parafina.jpg", "Baño de parafina en manos"]
   ];
 
   // Reseñas reales de clientas: [texto, nombre, servicio]. Copiarlas tal cual de WhatsApp, Instagram o Google, con permiso de la clienta.
@@ -90,11 +91,27 @@
     return '<article class="svc' + (s.destacado ? " svc--big" : "") + '"><div class="svc__img"><img src="img/' + s.img + '" alt="' + s.id + '" loading="lazy" width="1000" height="666">' +
       (s.destacado ? '<span class="svc__tag">Lo más pedido</span>' : "") + "</div>" +
       '<div class="svc__body"><span class="svc__ico">' + svg(s.ic) + "</span><h3>" + s.id + "</h3><p>" + s.txt + '</p><ul class="svc__list">' +
-      s.items.map(function (i) { return "<li><span>" + i[0] + "</span>" + (i[1] ? "<small>" + i[1] + "</small>" : "") + "</li>"; }).join("") +
+      s.items.map(function (i) {
+        var name = i[2] ? '<button type="button" class="svc__ph" data-src="img/trat/' + i[2] + '" data-cap="' + i[0] + '" aria-label="Ver foto de ' + i[0] + '"><img src="img/trat/' + i[2] + '" alt="" loading="lazy" width="40" height="40"></button>' + i[0] : i[0];
+        return "<li><span>" + name + "</span>" + (i[1] ? "<small>" + i[1] + "</small>" : "") + "</li>";
+      }).join("") +
       '</ul><a class="btn btn--primary btn--sm js-book">Reservar</a></div></article>';
   }
   $("#featured").innerHTML = SERVICIOS.filter(function (s) { return s.destacado; }).map(card).join("");
   $("#services").innerHTML = SERVICIOS.filter(function (s) { return !s.destacado; }).map(card).join("");
+
+  // Foto en grande de cada tratamiento
+  var box = document.createElement("dialog");
+  box.className = "lbox";
+  box.innerHTML = '<button type="button" class="lbox__x" aria-label="Cerrar">×</button><img alt=""><p></p>';
+  document.body.appendChild(box);
+  box.addEventListener("click", function (e) { if (e.target === box || e.target.classList.contains("lbox__x")) box.close(); });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".svc__ph"); if (!b) return;
+    var im = box.querySelector("img"); im.src = b.dataset.src; im.alt = b.dataset.cap;
+    box.querySelector("p").textContent = b.dataset.cap;
+    if (box.showModal) box.showModal(); else window.open(b.dataset.src, "_blank");
+  });
 
   // Galería
   $("#gallery").innerHTML = GALERIA.map(function (g) {
