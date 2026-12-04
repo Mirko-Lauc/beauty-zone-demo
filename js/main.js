@@ -34,6 +34,10 @@
     ["hero.jpg", "Manos con esmaltado rosa"]
   ];
 
+  // Reseñas reales de clientas: [texto, nombre, servicio]. Copiarlas tal cual de WhatsApp, Instagram o Google, con permiso de la clienta.
+  // Mientras esté vacío, se muestra una tarjeta que invita a dejar la opinión por WhatsApp. Nunca inventar reseñas.
+  var RESENAS = [];
+
   // Preguntas frecuentes y cuidados. Jeni tiene que revisar los cuidados y lo de la seña.
   var FAQ = [
     ["¿Cómo reservo un turno?", "Tocá \"Reservar turno\", elegí el servicio, el día y el horario, y pagá la seña con Mercado Pago. Listo: tu turno queda confirmado y te llega un recordatorio por WhatsApp."],
@@ -93,6 +97,12 @@
     return '<figure><img src="img/' + g[0] + '" alt="' + g[1] + '" loading="lazy" width="800" height="800"></figure>';
   }).join("");
 
+  // Reseñas
+  var quote = '<svg class="rv__q" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 7H6a3 3 0 0 0-3 3v4h5v-4H5.5A1.5 1.5 0 0 1 7 8.5h3zm11 0h-4a3 3 0 0 0-3 3v4h5v-4h-2.5A1.5 1.5 0 0 1 18 8.5h3z"/></svg>';
+  $("#reviews").innerHTML = RESENAS.length ? RESENAS.map(function (r) {
+    return '<figure class="rv">' + quote + '<blockquote>' + r[0] + '</blockquote><figcaption><b>' + r[1] + '</b>' + (r[2] ? '<small>' + r[2] + '</small>' : '') + '</figcaption></figure>';
+  }).join("") : '<div class="rv rv--empty">' + svg("heart") + '<h3>¿Ya viniste a Beauty Zone?</h3><p>Muy pronto vas a ver acá lo que opinan mis clientas. Si ya te atendí, contame cómo te fue: tu opinión me ayuda muchísimo.</p><a class="btn btn--primary js-wa" data-msg="Hola Jeni! Te dejo mi opinión de Beauty Zone: ">Dejar mi opinión</a></div>';
+
   // Preguntas frecuentes
   $("#faq").innerHTML = FAQ.map(function (f) {
     return "<details><summary>" + f[0] + svg("plus") + "</summary><p>" + f[1] + "</p></details>";
@@ -117,7 +127,7 @@
 
   // Aparición suave al bajar
   if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var els = $$(".section .head, .steps, .svc, .about__media, .about__txt, .gallery figure, .book > *, .faq, .contact > *");
+  var els = $$(".section .head, .steps, .svc, .about__media, .about__txt, .gallery figure, .rv, .book > *, .faq, .contact > *");
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
