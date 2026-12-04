@@ -1,71 +1,132 @@
-/* BEAUTY ZONE · ESTÉTICA (DEMO) */
+/* BEAUTY ZONE · web final */
 (function () {
   "use strict";
-  var WA = "5492995230165";
 
+  /* ===== DATOS QUE SE CAMBIAN SEGUIDO ===== */
+  var WA = "5492995230165";
+  // Página de reservas de Agendame (con seña por Mercado Pago)
+  var RESERVAS = "https://beautyzone.agendameturnos.com";
+
+  // Servicios y duraciones del cuestionario (2026-12-03). Los precios no van en la página: se ven al reservar.
+  // destacado: true → va arriba, más grande (uñas y pies, lo que pidió Jeni).
   var SERVICIOS = [
-    { id: "Manicuría", img: "unas.jpg", txt: "Manos prolijas y uñas que duran.", items: ["Semipermanente", "Esculpidas", "Kapping", "Nail art"] },
-    { id: "Pedicuría", img: "pedicuria.jpg", txt: "Pies suaves y cuidados, con esmaltado incluido si querés.", items: ["Spa de pies", "Semipermanente", "Esmaltado"] },
-    { id: "Pestañas y cejas", img: "pestanas.jpg", txt: "Una mirada intensa todos los días, sin maquillaje.", items: ["Extensiones", "Lifting", "Perfilado de cejas"] },
-    { id: "Limpieza facial", img: "facial.jpg", txt: "Piel limpia, luminosa y renovada.", items: ["Limpieza profunda", "Hidratación", "Máscaras"] },
-    { id: "Depilación", img: "depilacion.jpg", txt: "Depilación integral y definitiva, para que te olvides del vello.", items: ["Cera", "Definitiva", "Rostro y cuerpo"] },
-    { id: "Podología", img: "pedicuria.jpg", txt: "Cuidado y salud de tus pies, con atención profesional.", items: ["Uñas encarnadas", "Callosidades", "Prevención"] }
+    { id: "Manos", ic: "hand", img: "unas.jpg", destacado: true, txt: "Uñas prolijas, con color que dura y manos suaves.",
+      items: [["Semipermanente", "1 h"], ["Kapping", "1 h"], ["Nail art", "30 min"], ["Baño de parafina", ""], ["Retiro", "15 min"]] },
+    { id: "Pies", ic: "foot", img: "pedicuria.jpg", destacado: true, txt: "Pies cuidados y lindos para todo el verano.",
+      items: [["Spa de pies", "1 h 30"], ["Semipermanente en pies", "45 min"]] },
+    { id: "Pestañas y cejas", ic: "eye", img: "pestanas.jpg", txt: "Una mirada intensa todos los días, sin maquillaje.",
+      items: [["Lifting de pestañas", "1 h 30"], ["Laminado de cejas", "1 h 15"], ["Perfilado de cejas", "30 min"]] },
+    { id: "Rostro", ic: "face", img: "facial.jpg", txt: "Piel limpia, luminosa y renovada.",
+      items: [["Limpieza facial profunda", "1 h 15"], ["Peeling de verano", ""]] },
+    { id: "Depilación", ic: "feather", img: "depilacion.jpg", txt: "Con cera o definitiva con láser, para que te olvides del vello.",
+      items: [["Definitiva con láser", "por zona"], ["Cera: piernas completas", "45 min"], ["Cera: media pierna", "30 min"], ["Cera: cavado", "30 min"], ["Cera: axilas", "15 min"], ["Cera: bozo o rostro", "30 min"]] },
+    { id: "Podología", ic: "shield", img: "pedicuria.jpg", txt: "Cuidado y salud de tus pies, con atención profesional.",
+      items: [["Sesión de podología", "1 h"]] }
   ];
 
-  var ICONS = {
-    wa: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>',
-    pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
-    ig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>'
-  };
+  // OJO: fotos de muestra. Cambiarlas por las fotos de trabajos que mande Jeni antes de publicar en su dominio.
+  var GALERIA = [
+    ["unas.jpg", "Uñas semipermanentes en tono rosa"],
+    ["pestanas.jpg", "Lifting de pestañas"],
+    ["colores.jpg", "Esmaltes de colores"],
+    ["pedicuria.jpg", "Spa de pies"],
+    ["facial.jpg", "Limpieza facial"],
+    ["hero.jpg", "Manos con esmaltado rosa"]
+  ];
 
+  // Preguntas frecuentes y cuidados. Jeni tiene que revisar los cuidados y lo de la seña.
+  var FAQ = [
+    ["¿Cómo reservo un turno?", "Tocá \"Reservar turno\", elegí el servicio, el día y el horario, y pagá la seña con Mercado Pago. Listo: tu turno queda confirmado y te llega un recordatorio por WhatsApp."],
+    ["¿Dónde veo los precios?", "Cuando elegís el servicio para reservar, ves el precio de cada uno antes de confirmar."],
+    ["¿Por qué pido seña?", "Trabajo sola y con agenda, así que cada turno es un horario que guardo solo para vos. La seña asegura tu lugar."],
+    ["¿Qué pasa si no puedo ir?", "Desde el link de tu reserva podés cancelar o cambiar el turno. Avisame con tiempo así le doy el horario a otra clienta."],
+    ["¿Hacés depilación definitiva?", "Sí, con láser y por zona. Si es tu primera vez, escribime y vemos juntas qué te conviene."],
+    ["¿Atendés los sábados?", "No, atiendo de lunes a viernes de 10 a 12 y de 13:30 a 19."],
+    ["Cuidados después del semipermanente", "Evitá el agua muy caliente las primeras horas, usá guantes para limpiar y poné crema en manos y cutículas todos los días. No arranques el esmalte: si se levanta, escribime."],
+    ["Cuidados después del lifting de pestañas", "Las primeras 24 h no las mojes, no uses máscara ni vapor y no duermas boca abajo. Después, peinalas cada mañana con un cepillito."],
+    ["Cuidados después de la depilación con cera", "Durante 24 a 48 h evitá el sol, la pileta y las cremas con perfume. Exfoliá suave dos veces por semana para que no se encarne el vello."]
+  ];
+  /* ======================================== */
+
+  var P = {
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+    gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C9 3 11 5 12 8c1-3 3-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
+    sparkles: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4M5 17v4M3 19h4"/>',
+    award: '<circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/>',
+    calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    chat: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+    eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    hand: '<path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
+    foot: '<path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/><path d="M16 17h4M4 13h4"/>',
+    face: '<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/>',
+    feather: '<path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22M17.5 15H9"/>',
+    shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+    card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+    bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+    clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    ig: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>'
+  };
+  var WA_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>';
+  function svg(n) {
+    return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[n] || "") + "</svg>";
+  }
   var $ = function (s) { return document.querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var waLink = function (t) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(t); };
-  function toast(t) { var el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove("show"); }, 2600); }
 
   // Servicios
-  $("#services").innerHTML = SERVICIOS.map(function (s) {
-    return '<article class="svc"><div class="svc__img"><img src="img/' + s.img + '" alt="' + s.id + '" loading="lazy" width="1000" height="666"></div>' +
-      '<div class="svc__body"><h3>' + s.id + "</h3><p>" + s.txt + '</p><ul class="svc__list">' +
-      s.items.map(function (i) { return "<li>" + i + "</li>"; }).join("") +
-      '</ul><a class="link-arrow" href="#turnos" data-pick="' + s.id + '">Pedir turno</a></div></article>';
-  }).join("");
-
-  // Chips del formulario
-  var elegidos = [];
-  $("#chips").innerHTML = SERVICIOS.map(function (s) {
-    return '<button type="button" class="chip" aria-pressed="false" data-s="' + s.id + '">' + s.id + "</button>";
-  }).join("");
-  function toggle(id, force) {
-    var on = force !== undefined ? force : elegidos.indexOf(id) < 0;
-    elegidos = elegidos.filter(function (x) { return x !== id; });
-    if (on) elegidos.push(id);
-    $$("#chips .chip").forEach(function (b) { b.setAttribute("aria-pressed", elegidos.indexOf(b.dataset.s) > -1); });
+  function card(s) {
+    return '<article class="svc' + (s.destacado ? " svc--big" : "") + '"><div class="svc__img"><img src="img/' + s.img + '" alt="' + s.id + '" loading="lazy" width="1000" height="666">' +
+      (s.destacado ? '<span class="svc__tag">Lo más pedido</span>' : "") + "</div>" +
+      '<div class="svc__body"><span class="svc__ico">' + svg(s.ic) + "</span><h3>" + s.id + "</h3><p>" + s.txt + '</p><ul class="svc__list">' +
+      s.items.map(function (i) { return "<li><span>" + i[0] + "</span>" + (i[1] ? "<small>" + i[1] + "</small>" : "") + "</li>"; }).join("") +
+      '</ul><a class="btn btn--primary btn--sm js-book">Reservar</a></div></article>';
   }
-  $("#chips").addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (b) toggle(b.dataset.s); });
-  $$("[data-pick]").forEach(function (a) { a.addEventListener("click", function () { toggle(a.dataset.pick, true); }); });
+  $("#featured").innerHTML = SERVICIOS.filter(function (s) { return s.destacado; }).map(card).join("");
+  $("#services").innerHTML = SERVICIOS.filter(function (s) { return !s.destacado; }).map(card).join("");
 
-  $("#bookForm").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var name = $("#bName").value.trim(), err = $("#bError");
-    var falta = !elegidos.length ? "Elegí al menos un servicio." : !name ? "Escribí tu nombre." : "";
-    if (falta) { err.textContent = falta; err.hidden = false; return; }
-    err.hidden = true;
-    var msg = "Hola Jeni! Soy " + name + " y quiero pedir un turno para: " + elegidos.join(", ") + ".\nDía que me queda mejor: " + $("#bDay").value + ".\n¿Qué horarios tenés?";
-    window.open(waLink(msg), "_blank", "noopener");
-    toast("Listo, te abrimos WhatsApp para enviar el pedido.");
-  });
+  // Galería
+  $("#gallery").innerHTML = GALERIA.map(function (g) {
+    return '<figure><img src="img/' + g[0] + '" alt="' + g[1] + '" loading="lazy" width="800" height="800"></figure>';
+  }).join("");
 
-  // Tarjeta de sellos de ejemplo
-  var st = "";
-  for (var i = 0; i < 10; i++) st += '<span class="stamp' + (i < 7 ? " on" : "") + '">' + "" + "</span>";
-  $("#stamps").innerHTML = st;
+  // Preguntas frecuentes
+  $("#faq").innerHTML = FAQ.map(function (f) {
+    return "<details><summary>" + f[0] + svg("plus") + "</summary><p>" + f[1] + "</p></details>";
+  }).join("");
 
-  // Links, íconos, menú
+  // Íconos, links, menú
+  $$("[data-ic]").forEach(function (el) { el.outerHTML = svg(el.dataset.ic); });
+  $$(".ico").forEach(function (el) { el.innerHTML = el.dataset.i === "wa" ? WA_SVG : svg(el.dataset.i); });
+  $$(".checks li").forEach(function (li) { li.insertAdjacentHTML("afterbegin", svg("check")); });
+  $$(".js-book").forEach(function (a) { a.href = RESERVAS; a.target = "_blank"; a.rel = "noopener"; });
   $$(".js-wa").forEach(function (a) { a.href = waLink(a.dataset.msg || "Hola Jeni!"); a.target = "_blank"; a.rel = "noopener"; });
-  $(".wa-float").innerHTML = ICONS.wa;
-  $$(".ico").forEach(function (s) { s.innerHTML = ICONS[s.dataset.i] || ""; });
+  $(".wa-float").innerHTML = WA_SVG;
+  $("#year").textContent = new Date().getFullYear();
+
   var menuBtn = $("#menuBtn"), nav = $("#nav");
   menuBtn.addEventListener("click", function () { menuBtn.setAttribute("aria-expanded", nav.classList.toggle("open")); });
   $$("#nav a").forEach(function (a) { a.addEventListener("click", function () { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }); });
+
+  var header = $(".header");
+  function onScroll() { header.classList.toggle("scrolled", window.scrollY > 8); }
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  // Aparición suave al bajar
+  if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var els = $$(".section .head, .steps, .svc, .about__media, .about__txt, .gallery figure, .book > *, .faq, .contact > *");
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target; el.classList.add("in"); io.unobserve(el);
+      el.addEventListener("transitionend", function () { el.style.transitionDelay = ""; }, { once: true });
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  els.forEach(function (el) {
+    if (el.matches(".svc, .gallery figure")) el.style.transitionDelay = (Array.prototype.indexOf.call(el.parentNode.children, el) % 3) * 80 + "ms";
+    el.classList.add("reveal"); io.observe(el);
+  });
 })();
