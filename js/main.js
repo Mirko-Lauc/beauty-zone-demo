@@ -8,7 +8,7 @@
   var RESERVAS = "https://beautyzone.agendameturnos.com";
 
   // Servicios y duraciones del cuestionario (2026-12-03). Los precios no van en la página: se ven al reservar.
-  // destacado: true → va arriba, más grande (uñas y pies, lo que pidió Jeni).
+  // destacado: true → va arriba, más grande (uñas y pies, lo que pidió Jenny).
   var SERVICIOS = [
     { id: "Manos", ic: "hand", img: "unas.jpg", destacado: true, txt: "Uñas prolijas, con color que dura y manos suaves.",
       items: [["Semipermanente", "1 h"], ["Kapping", "1 h"], ["Nail art", "30 min"], ["Baño de parafina", ""], ["Retiro", "15 min"]] },
@@ -24,7 +24,7 @@
       items: [["Sesión de podología", "1 h"]] }
   ];
 
-  // OJO: fotos de muestra. Cambiarlas por las fotos de trabajos que mande Jeni antes de publicar en su dominio.
+  // OJO: fotos de muestra. Cambiarlas por las fotos de trabajos que mande Jenny antes de publicar en su dominio.
   var GALERIA = [
     ["unas.jpg", "Uñas semipermanentes en tono rosa"],
     ["pestanas.jpg", "Lifting de pestañas"],
@@ -38,7 +38,7 @@
   // Mientras esté vacío, se muestra una tarjeta que invita a dejar la opinión por WhatsApp. Nunca inventar reseñas.
   var RESENAS = [];
 
-  // Preguntas frecuentes y cuidados. Jeni tiene que revisar los cuidados y lo de la seña.
+  // Preguntas frecuentes y cuidados. Jenny tiene que revisar los cuidados y lo de la seña.
   var FAQ = [
     ["¿Cómo reservo un turno?", "Tocá \"Reservar turno\", elegí el servicio, el día y el horario, y pagá la seña con Mercado Pago. Listo: tu turno queda confirmado y te llega un recordatorio por WhatsApp."],
     ["¿Dónde veo los precios?", "Cuando elegís el servicio para reservar, ves el precio de cada uno antes de confirmar."],
@@ -101,7 +101,7 @@
   var quote = '<svg class="rv__q" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 7H6a3 3 0 0 0-3 3v4h5v-4H5.5A1.5 1.5 0 0 1 7 8.5h3zm11 0h-4a3 3 0 0 0-3 3v4h5v-4h-2.5A1.5 1.5 0 0 1 18 8.5h3z"/></svg>';
   $("#reviews").innerHTML = RESENAS.length ? RESENAS.map(function (r) {
     return '<figure class="rv">' + quote + '<blockquote>' + r[0] + '</blockquote><figcaption><b>' + r[1] + '</b>' + (r[2] ? '<small>' + r[2] + '</small>' : '') + '</figcaption></figure>';
-  }).join("") : '<div class="rv rv--empty">' + svg("heart") + '<h3>¿Ya viniste a Beauty Zone?</h3><p>Muy pronto vas a ver acá lo que opinan mis clientas. Si ya te atendí, contame cómo te fue: tu opinión me ayuda muchísimo.</p><a class="btn btn--primary js-wa" data-msg="Hola Jeni! Te dejo mi opinión de Beauty Zone: ">Dejar mi opinión</a></div>';
+  }).join("") : '<div class="rv rv--empty">' + svg("heart") + '<h3>¿Ya viniste a Beauty Zone?</h3><p>Muy pronto vas a ver acá lo que opinan mis clientas. Si ya te atendí, contame cómo te fue: tu opinión me ayuda muchísimo.</p><a class="btn btn--primary js-wa" data-msg="Hola Jenny! Te dejo mi opinión de Beauty Zone: ">Dejar mi opinión</a></div>';
 
   // Preguntas frecuentes
   $("#faq").innerHTML = FAQ.map(function (f) {
@@ -113,7 +113,7 @@
   $$(".ico").forEach(function (el) { el.innerHTML = el.dataset.i === "wa" ? WA_SVG : svg(el.dataset.i); });
   $$(".checks li").forEach(function (li) { li.insertAdjacentHTML("afterbegin", svg("check")); });
   $$(".js-book").forEach(function (a) { a.href = RESERVAS; a.target = "_blank"; a.rel = "noopener"; });
-  $$(".js-wa").forEach(function (a) { a.href = waLink(a.dataset.msg || "Hola Jeni!"); a.target = "_blank"; a.rel = "noopener"; });
+  $$(".js-wa").forEach(function (a) { a.href = waLink(a.dataset.msg || "Hola Jenny!"); a.target = "_blank"; a.rel = "noopener"; });
   $(".wa-float").innerHTML = WA_SVG;
   $("#year").textContent = new Date().getFullYear();
 
