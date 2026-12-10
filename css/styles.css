@@ -271,3 +271,4 @@ p{margin:0 0 1em}
 .legal__note{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:.92rem}
 .footer__links{display:flex;flex-wrap:wrap;gap:6px 16px}
 .footer__links a{color:inherit}
+.legal__actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
