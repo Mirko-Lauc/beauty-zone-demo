@@ -272,3 +272,4 @@ p{margin:0 0 1em}
 .footer__links{display:flex;flex-wrap:wrap;gap:6px 16px}
 .footer__links a{color:inherit}
 .legal__actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.legal .legal__actions .btn--primary{color:#fff}.legal .legal__actions .btn--ghost{text-decoration:none}.legal .legal__actions .btn{text-decoration:none}
