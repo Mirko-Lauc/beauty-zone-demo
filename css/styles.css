@@ -253,3 +253,21 @@ p{margin:0 0 1em}
 .lbox img{display:block;width:100%;max-height:75vh;object-fit:contain;border-radius:12px}
 .lbox p{margin:10px 4px 2px;font-weight:600;text-align:center}
 .lbox__x{position:absolute;top:18px;right:18px;width:36px;height:36px;border-radius:50%;border:0;background:#fff;font-size:1.4rem;line-height:1;cursor:pointer;box-shadow:var(--shadow-sm)}
+
+/* Página legal (privacidad, cookies, términos) */
+.legal{max-width:760px;padding-top:48px;padding-bottom:64px}
+.legal h1{font:500 clamp(2rem,5vw,2.6rem)/1.15 var(--f-serif);color:var(--ink);margin:0 0 8px}
+.legal__date{color:var(--ink-2);font-size:.95rem;margin:0 0 20px}
+.legal__toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px}
+.legal__toc a{padding:8px 14px;border:1.5px solid var(--rose-l);border-radius:999px;color:var(--rose);text-decoration:none;font-weight:500;font-size:.95rem}
+.legal__toc a:hover{background:var(--soft)}
+.legal section{padding:28px 0;border-top:1px solid var(--line);scroll-margin-top:90px}
+.legal h2{font:500 1.7rem/1.2 var(--f-serif);color:var(--ink);margin:0 0 14px}
+.legal h3{font:600 1.05rem var(--f-sans);color:var(--ink);margin:22px 0 6px}
+.legal p,.legal li{color:var(--ink-2);line-height:1.7}
+.legal ul{padding-left:20px}
+.legal li{margin:6px 0}
+.legal a{color:var(--rose-d)}
+.legal__note{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:.92rem}
+.footer__links{display:flex;flex-wrap:wrap;gap:6px 16px}
+.footer__links a{color:inherit}
