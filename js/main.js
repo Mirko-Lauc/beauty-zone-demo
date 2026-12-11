@@ -12,7 +12,7 @@
   // Tercer dato de cada servicio (opcional): foto real de Jenny en img/trat/, se ve en grande al tocarla.
   var SERVICIOS = [
     { id: "Manos", ic: "hand", img: "unas.jpg", destacado: true, txt: "Diseños personalizados, terminaciones impecables y detalles que hacen la diferencia.",
-      items: [["Semipermanente", "1 h", "semipermanente-manos.jpg"], ["Kapping", "1 h"], ["Nail art", "30 min"], ["Baño de parafina", "", "parafina.jpg"], ["Retiro", "15 min"]] },
+      items: [["Semipermanente", "1 h", "semipermanente-manos.jpg"], ["Soft gel cortas", ""], ["Soft gel largas", "", "soft-gel.jpg"], ["Kapping", "1 h"], ["Nail art", "30 min"], ["Baño de parafina", "", "parafina.jpg"], ["Retiro", "15 min"]] },
     { id: "Pies", ic: "foot", img: "pedicuria-bz.jpg", destacado: true, txt: "Un tratamiento pensado para renovar, suavizar y embellecer tus pies.",
       items: [["Spa de pies", "1 h 30"], ["Semipermanente en pies", "45 min", "semipermanente-pies.jpg"]] },
     { id: "Pestañas y cejas", ic: "eye", img: "pestanas.jpg", txt: "Realzamos tu expresión con una mirada más definida, natural y delicada.",
