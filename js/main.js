@@ -11,7 +11,7 @@
   // destacado: true → va arriba, más grande (uñas y pies, lo que pidió Jenny).
   // Tercer dato de cada servicio (opcional): foto real de Jenny en img/trat/, se ve en grande al tocarla.
   var SERVICIOS = [
-    { id: "Manos", ic: "hand", img: "unas.jpg", destacado: true, txt: "Diseños personalizados, terminaciones impecables y detalles que hacen la diferencia.",
+    { id: "Manos", ic: "hand", img: "unas.jpg?v=2", destacado: true, txt: "Diseños personalizados, terminaciones impecables y detalles que hacen la diferencia.",
       items: [["Semipermanente", "1 h"], ["Soft gel cortas", ""], ["Soft gel largas", "", "soft-gel.jpg"], ["Kapping", "1 h", "kapping.jpg"], ["Nail art", "30 min"], ["Baño de parafina", "", "parafina.jpg"], ["Retiro", "15 min"]] },
     { id: "Pies", ic: "foot", img: "pedicuria-bz.jpg", destacado: true, txt: "Un tratamiento pensado para renovar, suavizar y embellecer tus pies.",
       items: [["Spa de pies", "1 h 30"], ["Semipermanente en pies", "45 min", "semipermanente-pies.jpg"]] },
@@ -47,6 +47,7 @@
     ["¿Cómo pago el resto?", "El resto lo abonás el día del turno, en efectivo o por Mercado Pago."],
     ["¿Qué pasa si no puedo ir?", "Si necesitás cancelar o reprogramar tu cita, te pedimos que nos avises con anticipación. Podrás solicitar un nuevo horario sujeto a disponibilidad y a las condiciones de reserva. Si avisás a tiempo, la seña te queda para el nuevo turno; si no venís, se pierde."],
     ["¿Hacés depilación definitiva?", "¡Sí! Contamos con servicio de depilación definitiva con tecnología láser. Consultanos por las zonas disponibles y recibí asesoramiento para comenzar tu tratamiento."],
+    ["¿Para qué sirve la parafina?", "La parafinoterapia hidrata en profundidad, suaviza la piel y aporta calor terapéutico. Favorece la circulación superficial, ayuda a aliviar la rigidez y las molestias articulares, especialmente en casos de artrosis, y brinda relajación y bienestar a manos y pies."],
     ["¿Atendés los sábados?", "Los sábados contamos con atención ocasional, según disponibilidad. Consultá previamente para coordinar y confirmar tu turno."],
     ["Cuidados después del semipermanente", "Evitá utilizar las uñas como herramientas, no retires el producto por tu cuenta y mantené tus cutículas hidratadas. Si notás algún levantamiento, comunicate para recibir indicaciones."],
     ["Cuidados después del lifting de pestañas", "Durante las primeras 24 horas, evitá mojar las pestañas, exponerte al vapor, frotarte los ojos o aplicar productos cosméticos. Respetá estos cuidados para preservar el resultado del tratamiento."],
