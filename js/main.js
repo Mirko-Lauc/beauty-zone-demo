@@ -12,13 +12,13 @@
   // Tercer dato de cada servicio (opcional): foto real de Jenny en img/trat/, se ve en grande al tocarla.
   var SERVICIOS = [
     { id: "Manos", ic: "hand", img: "unas.jpg?v=2", destacado: true, txt: "Diseños personalizados, terminaciones impecables y detalles que hacen la diferencia.",
-      items: [["Semipermanente", "1 h"], ["Soft gel cortas", ""], ["Soft gel largas", "", "soft-gel.jpg"], ["Kapping", "1 h", "kapping.jpg"], ["Nail art", "30 min"], ["Baño de parafina", "", "parafina.jpg"], ["Retiro", "15 min"]] },
+      items: [["Semipermanente", "1 h", "semipermanente-manos.jpg?v=2"], ["Soft gel cortas", "", "soft-gel-cortas.jpg"], ["Soft gel largas", "", "soft-gel.jpg"], ["Kapping", "1 h", "kapping.jpg?v=2"], ["Nail art", "30 min"], ["Baño de parafina", "", "parafina.jpg"], ["Retiro", "15 min"]] },
     { id: "Pies", ic: "foot", img: "pedicuria-bz.jpg", destacado: true, txt: "Un tratamiento pensado para renovar, suavizar y embellecer tus pies.",
       items: [["Spa de pies", "1 h 30"], ["Semipermanente en pies", "45 min", "semipermanente-pies.jpg"]] },
     { id: "Pestañas y cejas", ic: "eye", img: "pestanas.jpg", txt: "Realzamos tu expresión con una mirada más definida, natural y delicada.",
       items: [["Lifting de pestañas", "1 h 30", "lifting.jpg"], ["Laminado de cejas", "1 h 15", "laminado.jpg"], ["Perfilado de cejas", "30 min", "perfilado.jpg"]] },
     { id: "Rostro", ic: "face", img: "facial.jpg", txt: "Tratamientos que ayudan a renovar tu piel, mejorar su apariencia y recuperar su luminosidad.",
-      items: [["Limpieza facial profunda", "1 h 15", "limpieza-facial.jpg"], ["Peeling de verano", ""]] },
+      items: [["Limpieza facial profunda", "1 h 15", "limpieza-facial.jpg"], ["Peeling de verano", "", "peeling.jpg"]] },
     { id: "Depilación", ic: "feather", img: "depilacion.jpg?v=2", txt: "Tecnología láser para reducir progresivamente el vello y disfrutar de una piel más suave.",
       items: [["Definitiva con láser", "por zona"], ["Cera: piernas completas", "45 min"], ["Cera: media pierna", "30 min"], ["Cera: cavado", "30 min"], ["Cera: axilas", "15 min"], ["Cera: rostro", "30 min"], ["Cera: bozo", ""]] },
     { id: "Podología", ic: "shield", img: "pedicuria.jpg", txt: "Salud, prevención y cuidado especializado para el bienestar de tus pies.",
