@@ -56,7 +56,23 @@
     ["Cuidados después de la depilación con cera", "Durante las primeras 24 horas, evitá la exposición solar directa, el calor intenso, las piscinas y los productos irritantes. Mantené la zona limpia e hidratada para favorecer su recuperación."]
   ];
 
+  // Saludos de fiestas: [desde, hasta, título, texto]. Fuera de esas fechas no se muestra nada.
+  var FIESTAS = [
+    ["2026-12-01", "2026-12-25", "¡Feliz Navidad!", "Gracias por confiar en mí este año. Con cariño, Jenny 🎄"],
+    ["2026-12-26", "2027-01-06", "¡Feliz Año Nuevo!", "Que el 2027 te encuentre hermosa y feliz. Con cariño, Jenny ✨"]
+  ];
+
   /* ======================================== */
+
+  (function () {
+    var el = document.getElementById("fiestas");
+    // Fecha de Argentina (UTC-3), sin importar la zona horaria del celular.
+    var hoy = new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10);
+    var f = FIESTAS.filter(function (x) { return hoy >= x[0] && hoy <= x[1]; })[0];
+    if (!el || !f) return;
+    el.innerHTML = "<b>" + f[2] + "</b><span>" + f[3] + "</span>";
+    el.hidden = false;
+  })();
 
   var P = {
     check: '<path d="M20 6 9 17l-5-5"/>',

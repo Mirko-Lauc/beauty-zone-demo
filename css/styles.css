@@ -211,8 +211,8 @@ p{margin:0 0 1em}
   .services{grid-template-columns:1fr 1fr}
 }
 @media (max-width:900px){
-  .nav{position:fixed;inset:72px 0 auto 0;background:#fff;flex-direction:column;gap:0;padding:8px 20px 20px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .3s;z-index:-1}
-  .nav.open{transform:none}
+  .nav{position:fixed;inset:72px 0 auto 0;background:#fff;flex-direction:column;gap:0;padding:8px 20px 20px;border-bottom:1px solid var(--line);transform:translateY(-130%);visibility:hidden;transition:transform .3s,visibility .3s;z-index:-1}
+  .nav.open{transform:none;visibility:visible}
   .nav a{padding:14px 0;border-bottom:1px solid var(--line);font-size:1.05rem}
   .menu-btn{display:flex}
   .header__in{gap:12px}
@@ -273,3 +273,7 @@ p{margin:0 0 1em}
 .footer__links a{color:inherit}
 .legal__actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
 .legal .legal__actions .btn--primary{color:#fff}.legal .legal__actions .btn--ghost{text-decoration:none}.legal .legal__actions .btn{text-decoration:none}
+
+/* Saludo de fiestas */
+.fiestas{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 14px;margin:0;padding:9px 20px;background:var(--rose-d);color:#fff;font-size:.95rem;line-height:1.4;text-align:center}
+.fiestas b{font:400 1.65rem/1.2 var(--f-script)}
