@@ -11,7 +11,7 @@
   // destacado: true → va arriba, más grande (uñas y pies, lo que pidió Jenny).
   // Tercer dato de cada servicio (opcional): foto real de Jenny en img/trat/, se ve en grande al tocarla.
   var SERVICIOS = [
-    { id: "Manos", ic: "hand", img: "unas.jpg?v=2", destacado: true, txt: "Diseños personalizados, terminaciones impecables y detalles que hacen la diferencia.",
+    { id: "Uñas", ic: "hand", img: "unas.jpg?v=2", destacado: true, txt: "Diseños personalizados, terminaciones impecables y detalles que hacen la diferencia.",
       items: [["Semipermanente", "1 h", "semipermanente-manos.jpg?v=2"], ["Soft gel cortas", "", "soft-gel-cortas.jpg"], ["Soft gel largas", "", "soft-gel.jpg"], ["Kapping", "1 h", "kapping.jpg?v=2"], ["Nail art", "30 min"], ["Baño de parafina", "", "parafina.jpg"], ["Retiro", "15 min"]] },
     { id: "Pies", ic: "foot", img: "pedicuria-bz.jpg", destacado: true, txt: "Un tratamiento pensado para renovar, suavizar y embellecer tus pies.",
       items: [["Spa de pies", "1 h 30"], ["Semipermanente en pies", "45 min", "semipermanente-pies.jpg"]] },
