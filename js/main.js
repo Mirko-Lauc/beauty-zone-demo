@@ -104,15 +104,17 @@
   var waLink = function (t) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(t); };
 
   // Servicios
+  function dur(i) { return i[1] ? "<small>" + i[1] + "</small>" : ""; }
   function card(s) {
+    var conFoto = s.items.filter(function (i) { return i[2]; }), sinFoto = s.items.filter(function (i) { return !i[2]; });
     return '<article class="svc' + (s.destacado ? " svc--big" : "") + '"><div class="svc__img"><img src="img/' + s.img + '" alt="' + s.id + '" loading="lazy" width="1000" height="666">' +
       (s.destacado ? '<span class="svc__tag">Lo más pedido</span>' : "") + "</div>" +
-      '<div class="svc__body"><span class="svc__ico">' + svg(s.ic) + "</span><h3>" + s.id + "</h3><p>" + s.txt + '</p><ul class="svc__list">' +
-      s.items.map(function (i) {
-        var name = i[2] ? '<button type="button" class="svc__ph" data-src="img/trat/' + i[2] + '" data-cap="' + i[0] + '" aria-label="Ver foto de ' + i[0] + '"><img src="img/trat/' + i[2] + '" alt="" loading="lazy" width="40" height="40"></button>' + i[0] : i[0];
-        return "<li><span>" + name + "</span>" + (i[1] ? "<small>" + i[1] + "</small>" : "") + "</li>";
-      }).join("") +
-      '</ul><a class="btn btn--primary btn--sm js-book">Reservar</a></div></article>';
+      '<div class="svc__body"><span class="svc__ico">' + svg(s.ic) + "</span><h3>" + s.id + "</h3><p>" + s.txt + "</p>" +
+      (conFoto.length ? '<div class="shots">' + conFoto.map(function (i) {
+        return '<button type="button" class="shot js-zoom" data-src="img/trat/' + i[2] + '" data-cap="' + i[0] + '" aria-label="Ver en grande: ' + i[0] + '"><img src="img/trat/' + i[2] + '" alt="" loading="lazy" width="600" height="600"><span><b>' + i[0] + "</b>" + dur(i) + "</span></button>";
+      }).join("") + "</div>" : "") +
+      (sinFoto.length ? '<ul class="svc__list">' + sinFoto.map(function (i) { return "<li><span>" + i[0] + "</span>" + dur(i) + "</li>"; }).join("") + "</ul>" : "") +
+      '<a class="btn btn--primary btn--sm js-book">Reservar</a></div></article>';
   }
   $("#featured").innerHTML = SERVICIOS.filter(function (s) { return s.destacado; }).map(card).join("");
   $("#services").innerHTML = SERVICIOS.filter(function (s) { return !s.destacado; }).map(card).join("");
@@ -124,7 +126,7 @@
   document.body.appendChild(box);
   box.addEventListener("click", function (e) { if (e.target === box || e.target.classList.contains("lbox__x")) box.close(); });
   document.addEventListener("click", function (e) {
-    var b = e.target.closest(".svc__ph"); if (!b) return;
+    var b = e.target.closest(".js-zoom"); if (!b) return;
     var im = box.querySelector("img"); im.src = b.dataset.src; im.alt = b.dataset.cap;
     box.querySelector("p").textContent = b.dataset.cap;
     if (box.showModal) box.showModal(); else window.open(b.dataset.src, "_blank");
@@ -132,7 +134,7 @@
 
   // Galería
   $("#gallery").innerHTML = GALERIA.map(function (g) {
-    return '<figure><img src="img/' + g[0] + '" alt="' + g[1] + '" loading="lazy" width="800" height="800"></figure>';
+    return '<figure><button type="button" class="js-zoom" data-src="img/' + g[0] + '" data-cap="' + g[1] + '" aria-label="Ver en grande: ' + g[1] + '"><img src="img/' + g[0] + '" alt="' + g[1] + '" loading="lazy" width="800" height="800"></button></figure>';
   }).join("");
 
   // Reseñas
