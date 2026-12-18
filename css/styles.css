@@ -292,3 +292,12 @@ p{margin:0 0 1em}
 /* Saludo de fiestas */
 .fiestas{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 14px;margin:0;padding:9px 20px;background:var(--rose-d);color:#fff;font-size:.95rem;line-height:1.4;text-align:center}
 .fiestas b{font:400 1.65rem/1.2 var(--f-script)}
+
+.zonas{margin:0 0 18px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.zonas summary{cursor:pointer;padding:12px 14px;font-weight:600;color:var(--rose);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.zonas summary::-webkit-details-marker{display:none}
+.zonas summary::after{content:"+";font-size:1.3rem;line-height:1}
+.zonas[open] summary::after{content:"−"}
+.zonas__in{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 14px 14px}
+.zonas h4{margin:0 0 6px;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase}
+.zonas ul{margin:0;padding-left:18px;font-size:.88rem;line-height:1.55;color:var(--ink-2)}

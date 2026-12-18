@@ -20,7 +20,8 @@
     { id: "Rostro", ic: "face", img: "facial.jpg", txt: "Tratamientos que ayudan a renovar tu piel, mejorar su apariencia y recuperar su luminosidad.",
       items: [["Limpieza facial profunda", "1 h 15", "limpieza-facial.jpg"], ["Peeling de verano", "", "peeling.jpg"]] },
     { id: "Depilación", ic: "feather", img: "depilacion.jpg?v=2", txt: "Tecnología láser para reducir progresivamente el vello y disfrutar de una piel más suave.",
-      items: [["Definitiva con láser", "por zona"], ["Cera: piernas completas", "45 min"], ["Cera: media pierna", "30 min"], ["Cera: cavado", "30 min"], ["Cera: axilas", "15 min"], ["Cera: rostro", "30 min"], ["Cera: bozo", ""]] },
+      items: [["Definitiva con láser", "por zona"], ["Cera: piernas completas", "45 min"], ["Cera: media pierna", "30 min"], ["Cera: cavado", "30 min"], ["Cera: axilas", "15 min"], ["Cera: rostro", "30 min"], ["Cera: bozo", ""]],
+      zonas: [["Mujeres", "Rostro completo|Bozo|Mentón|Patillas|Frente|Cuello|Axilas|Brazos completos|Medio brazo|Antebrazos|Manos y dedos|Piernas completas|Media pierna|Muslos|Rodillas|Pies y dedos|Abdomen|Línea alba|Pecho|Espalda|Cavado simple|Cavado profundo|Cavado completo|Acabado bikini|Tiro de cola|Glúteos"], ["Hombres", "Rostro completo|Patillas|Pómulos|Entrecejo|Cuello|Nuca|Axilas|Hombros|Pecho completo|Abdomen completo|Espalda completa|Espalda alta|Espalda baja|Brazos completos|Medio brazo|Antebrazos|Manos y dedos|Piernas completas|Media pierna|Muslos|Rodillas|Pies y dedos"]] },
     { id: "Podología", ic: "shield", img: "pedicuria.jpg", txt: "Salud, prevención y cuidado especializado para el bienestar de tus pies.",
       items: [["Sesión de podología", "1 h", "podologia.jpg"]] }
   ];
@@ -46,7 +47,7 @@
     ["¿Por qué pido seña?", "La seña permite garantizar tu reserva y asegurar el horario elegido. De esta manera, podemos organizar nuestra agenda y brindarte una atención personalizada. La seña es del 50% del servicio."],
     ["¿Cómo pago el resto?", "El resto lo abonás el día del turno, en efectivo o por Mercado Pago."],
     ["¿Qué pasa si no puedo ir?", "Si necesitás cancelar o reprogramar tu cita, te pedimos que nos avises con anticipación. Podrás solicitar un nuevo horario sujeto a disponibilidad y a las condiciones de reserva. Si avisás a tiempo, la seña te queda para el nuevo turno; si no venís, se pierde."],
-    ["¿Hacés depilación definitiva?", "¡Sí! Contamos con servicio de depilación definitiva con tecnología láser. Consultanos por las zonas disponibles y recibí asesoramiento para comenzar tu tratamiento."],
+    ["¿Hacés depilación definitiva?", "¡Sí! Contamos con servicio de depilación definitiva con tecnología láser. Hacemos zonas para mujeres y para hombres: las ves todas en la tarjeta de Depilación, tocando «Ver las zonas de depilación láser». Consultanos y te asesoramos para empezar tu tratamiento."],
     ["¿Para qué sirve la parafina?", "La parafinoterapia hidrata en profundidad, suaviza la piel y aporta calor terapéutico. Favorece la circulación superficial, ayuda a aliviar la rigidez y las molestias articulares, especialmente en casos de artrosis, y brinda relajación y bienestar a manos y pies."],
     ["¿Atendés los sábados?", "Los sábados contamos con atención ocasional, según disponibilidad. Consultá previamente para coordinar y confirmar tu turno."],
     ["Cuidados después del semipermanente", "Evitá utilizar las uñas como herramientas, no retires el producto por tu cuenta y mantené tus cutículas hidratadas. Si notás algún levantamiento, comunicate para recibir indicaciones."],
@@ -113,6 +114,9 @@
       (conFoto.length ? '<div class="shots">' + conFoto.map(function (i) {
         return '<button type="button" class="shot js-zoom" data-src="img/trat/' + i[2] + '" data-cap="' + i[0] + '" aria-label="Ver en grande: ' + i[0] + '"><img src="img/trat/' + i[2] + '" alt="" loading="lazy" width="600" height="600"><span><b>' + i[0] + "</b>" + dur(i) + "</span></button>";
       }).join("") + "</div>" : "") +
+      (s.zonas ? '<details class="zonas"><summary>Ver las zonas de depilación láser</summary><div class="zonas__in">' + s.zonas.map(function (z) {
+        return "<div><h4>" + z[0] + "</h4><ul>" + z[1].split("|").map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></div>";
+      }).join("") + "</div></details>" : "") +
       (sinFoto.length ? '<ul class="svc__list">' + sinFoto.map(function (i) { return "<li><span>" + i[0] + "</span>" + dur(i) + "</li>"; }).join("") + "</ul>" : "") +
       '<a class="btn btn--primary btn--sm js-book">Reservar</a></div></article>';
   }
