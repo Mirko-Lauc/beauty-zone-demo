@@ -256,6 +256,8 @@ p{margin:0 0 1em}
 .shot:last-child:nth-child(odd) img{aspect-ratio:3/2}
 .svc:not(.svc--big) .shot{grid-column:1/-1}
 .svc:not(.svc--big) .shot img{aspect-ratio:4/3}
+.svc:not(.svc--big) .shots--par .shot{grid-column:span 3}
+.svc:not(.svc--big) .shots--par .shot img{aspect-ratio:1}
 @media(min-width:900px){
   /* Uñas: 3 arriba y 2 abajo */
   .svc--big .shot:nth-last-child(n+3){grid-column:span 2}

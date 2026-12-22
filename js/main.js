@@ -22,8 +22,8 @@
     { id: "Depilación", ic: "feather", img: "depilacion.jpg?v=2", txt: "Tecnología láser para reducir progresivamente el vello y disfrutar de una piel más suave.",
       items: [["Definitiva con láser", "por zona"], ["Cera: piernas completas", "45 min"], ["Cera: media pierna", "30 min"], ["Cera: cavado", "30 min"], ["Cera: axilas", "15 min"], ["Cera: rostro", "30 min"], ["Cera: bozo", ""]],
       zonas: [["Mujeres", "Rostro completo|Bozo|Mentón|Patillas|Frente|Cuello|Axilas|Brazos completos|Medio brazo|Antebrazos|Manos y dedos|Piernas completas|Media pierna|Muslos|Rodillas|Pies y dedos|Abdomen|Línea alba|Pecho|Espalda|Cavado simple|Cavado profundo|Cavado completo|Acabado bikini|Tiro de cola|Glúteos"], ["Hombres", "Rostro completo|Patillas|Pómulos|Entrecejo|Cuello|Nuca|Axilas|Hombros|Pecho completo|Abdomen completo|Espalda completa|Espalda alta|Espalda baja|Brazos completos|Medio brazo|Antebrazos|Manos y dedos|Piernas completas|Media pierna|Muslos|Rodillas|Pies y dedos"]] },
-    { id: "Podología", ic: "shield", img: "pedicuria.jpg", txt: "Salud, prevención y cuidado especializado para el bienestar de tus pies.",
-      items: [["Sesión de podología", "1 h", "podologia.jpg"]] }
+    { id: "Podología", par: true, ic: "shield", img: "pedicuria.jpg", txt: "Salud, prevención y cuidado especializado para el bienestar de tus pies.",
+      items: [["Sesión de podología", "1 h", "podologia.jpg"], ["Talones: antes y después", "", "podologia-talones.jpg"]] }
   ];
 
   // Fotos reales de trabajos de Jenny (2026-12-04).
@@ -111,7 +111,7 @@
     return '<article class="svc' + (s.destacado ? " svc--big" : "") + '"><div class="svc__img"><img src="img/' + s.img + '" alt="' + s.id + '" loading="lazy" width="1000" height="666">' +
       (s.destacado ? '<span class="svc__tag">Lo más pedido</span>' : "") + "</div>" +
       '<div class="svc__body"><span class="svc__ico">' + svg(s.ic) + "</span><h3>" + s.id + "</h3><p>" + s.txt + "</p>" +
-      (conFoto.length ? '<div class="shots">' + conFoto.map(function (i) {
+      (conFoto.length ? '<div class="shots' + (s.par ? " shots--par" : "") + '">' + conFoto.map(function (i) {
         return '<button type="button" class="shot js-zoom" data-src="img/trat/' + i[2] + '" data-cap="' + i[0] + '" aria-label="Ver en grande: ' + i[0] + '"><img src="img/trat/' + i[2] + '" alt="" loading="lazy" width="600" height="600"><span><b>' + i[0] + "</b>" + dur(i) + "</span></button>";
       }).join("") + "</div>" : "") +
       (s.zonas ? '<details class="zonas"><summary>Ver las zonas de depilación láser</summary><div class="zonas__in">' + s.zonas.map(function (z) {
