@@ -23,7 +23,7 @@
       items: [["Definitiva con láser", "por zona"], ["Cera: piernas completas", "45 min"], ["Cera: media pierna", "30 min"], ["Cera: cavado", "30 min"], ["Cera: axilas", "15 min"], ["Cera: rostro", "30 min"], ["Cera: bozo", ""]],
       zonas: [["Mujeres", "Rostro completo|Bozo|Mentón|Patillas|Frente|Cuello|Axilas|Brazos completos|Medio brazo|Antebrazos|Manos y dedos|Piernas completas|Media pierna|Muslos|Rodillas|Pies y dedos|Abdomen|Línea alba|Pecho|Espalda|Cavado simple|Cavado profundo|Cavado completo|Acabado bikini|Tiro de cola|Glúteos"], ["Hombres", "Rostro completo|Patillas|Pómulos|Entrecejo|Cuello|Nuca|Axilas|Hombros|Pecho completo|Abdomen completo|Espalda completa|Espalda alta|Espalda baja|Brazos completos|Medio brazo|Antebrazos|Manos y dedos|Piernas completas|Media pierna|Muslos|Rodillas|Pies y dedos"]] },
     { id: "Podología", par: true, ic: "shield", img: "pedicuria.jpg", txt: "Salud, prevención y cuidado especializado para el bienestar de tus pies.",
-      items: [["Sesión de podología", "1 h", "podologia.jpg"], ["Talones: antes y después", "", "podologia-talones.jpg"]] }
+      items: [["Onicomicosis: antes y después", "", "podologia.jpg"], ["Hiperqueratosis: antes y después", "", "podologia-talones.jpg"], ["Sesión de podología", "1 h"]] }
   ];
 
   // Fotos reales de trabajos de Jenny (2026-12-04).
