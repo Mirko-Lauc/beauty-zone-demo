@@ -19,7 +19,7 @@
       items: [["Lifting de pestañas", "1 h 30", "lifting.jpg?v=2"], ["Laminado de cejas", "1 h 15", "laminado.jpg"], ["Perfilado de cejas", "30 min", "perfilado.jpg"]] },
     { id: "Rostro", ic: "face", img: "facial.jpg", txt: "Tratamientos que ayudan a renovar tu piel, mejorar su apariencia y recuperar su luminosidad.",
       items: [["Limpieza facial profunda", "1 h 15", "limpieza-facial.jpg"], ["Peeling de verano", "", "peeling.jpg"]] },
-    { id: "Depilación", ic: "feather", img: "depilacion.jpg?v=2", txt: "Tecnología láser para reducir progresivamente el vello y disfrutar de una piel más suave.",
+    { id: "Depilación", ic: "feather", img: "depilacion-laser.jpg", txt: "Tecnología láser para reducir progresivamente el vello y disfrutar de una piel más suave.",
       items: [["Definitiva con láser", "por zona"], ["Cera: piernas completas", "45 min"], ["Cera: media pierna", "30 min"], ["Cera: cavado", "30 min"], ["Cera: axilas", "15 min"], ["Cera: rostro", "30 min"], ["Cera: bozo", ""]],
       zonas: [["Mujeres", "Rostro completo|Bozo|Mentón|Patillas|Frente|Cuello|Axilas|Brazos completos|Medio brazo|Antebrazos|Manos y dedos|Piernas completas|Media pierna|Muslos|Rodillas|Pies y dedos|Abdomen|Línea alba|Pecho|Espalda|Cavado simple|Cavado profundo|Cavado completo|Acabado bikini|Tiro de cola|Glúteos"], ["Hombres", "Rostro completo|Patillas|Pómulos|Entrecejo|Cuello|Nuca|Axilas|Hombros|Pecho completo|Abdomen completo|Espalda completa|Espalda alta|Espalda baja|Brazos completos|Medio brazo|Antebrazos|Manos y dedos|Piernas completas|Media pierna|Muslos|Rodillas|Pies y dedos"]] },
     { id: "Podología", par: true, ic: "shield", img: "pedicuria.jpg", txt: "Salud, prevención y cuidado especializado para el bienestar de tus pies.",
