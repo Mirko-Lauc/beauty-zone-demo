@@ -4,7 +4,7 @@
 
   /* ===== DATOS QUE SE CAMBIAN SEGUIDO ===== */
   var WA = "5492995230165";
-  // Página de reservas de Agendame (con seña por Mercado Pago)
+  // Página de reservas de Agendame (con seña por transferencia)
   var RESERVAS = "https://beautyzone.agendameturnos.com";
 
   // Servicios y duraciones del cuestionario (2026-12-03). Los precios no van en la página: se ven al reservar.
